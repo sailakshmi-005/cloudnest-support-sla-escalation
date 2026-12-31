@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="SLA Status" icon-name="standard:case">
+        <div class="slds-var-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template if:true={isEmpty}>
+                <p>No ticket data to show.</p>
+            </template>
+            <template if:true={ticket}>
+                <p><strong>Ticket:</strong> {ticket.Name}</p>
+                <p><strong>Priority:</strong> {ticket.Priority__c}</p>
+                <p><strong>Status:</strong> {ticket.Status__c}</p>
+                <p><strong>Hours remaining:</strong> {hoursText}</p>
+                <p class={slaClass}>{slaMessage}</p>
+                <p><strong>Escalations so far:</strong> {ticket.Escalation_Count__c}</p>
+                <div class="slds-var-m-top_small">
+                    <lightning-button
+                        label="Escalate"
+                        variant="destructive"
+                        disabled={escalateDisabled}
+                        onclick={handleEscalate}>
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
